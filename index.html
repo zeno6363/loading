@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrum RP - Chargement</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="bg-slider">
+        <div class="bg-slide active" style="background-image: url('assets/bg1.png')"></div>
+        <div class="bg-slide" style="background-image: url('assets/bg2.png')"></div>
+        <div class="bg-slide" style="background-image: url('assets/bg3.png')"></div>
+        <div class="bg-slide" style="background-image: url('assets/bg4.png')"></div>
+    </div>
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        <!-- Left Side: Staff -->
+        <div class="side-panel glass-panel">
+            <h3 class="panel-title">
+                <ion-icon name="people-outline"></ion-icon>
+                ÉQUIPE DU STAFF
+            </h3>
+            <ul class="staff-list" id="staffList">
+                <li class="staff-item">
+                    <div class="staff-avatar" style="background-image: url('https://i.imgur.com/jAGLboR.png')"></div>
+                    <div class="staff-info">
+                        <h4>Zeno</h4>
+                        <p>Fondateur</p>
+                    </div>
+                </li>
+                <li class="staff-item">
+                    <div class="staff-avatar" style="background-image: url('https://i.imgur.com/2r6kErN.png')"></div>
+                    <div class="staff-info">
+                        <h4>Hazuko</h4>
+                        <p>Fondateur</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Center: Logo & Progress -->
+        <div class="center-section">
+            <div class="logo-container">
+                <!-- User should place their logo in assets/logo.png -->
+                <img src="assets/logo.png" alt="Vitrum Logo" onerror="this.src='https://via.placeholder.com/350x350/050a14/00a2ff?text=VITRUM'">
+            </div>
+            <h1 class="server-name" id="serverName">VITRUM ROLEPLAY</h1>
+            
+            <div class="loading-container">
+                <p class="status-text" id="statusText">Initialisation de la connexion...</p>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Queue & Info -->
+        <div class="side-panel">
+            <div class="glass-panel queue-panel">
+                <h3 class="panel-title">
+                    <ion-icon name=" hourglass-outline"></ion-icon>
+                    FILE D'ATTENTE
+                </h3>
+                <div class="queue-container">
+                    <svg class="queue-circle" viewBox="0 0 100 100">
+                        <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="circle-progress" cx="50" cy="50" r="45"></circle>
+                    </svg>
+                    <div class="queue-number" id="queuePos">#1</div>
+                </div>
+                <p class="queue-estimation" id="queueEst">Estimation : ~2 min</p>
+                <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 5px;">Merci de patienter...</p>
+            </div>
+
+            <div class="glass-panel" style="flex-grow: 1;">
+                <h3 class="panel-title">
+                    <ion-icon name="information-circle-outline"></ion-icon>
+                    INFORMATIONS
+                </h3>
+                <div class="info-item" style="margin-bottom: 15px;">
+                    <p class="status-text">Carte</p>
+                    <p id="mapName" style="font-weight: 600;">rp_vitrum_v1</p>
+                </div>
+                <div class="info-item" style="margin-bottom: 15px;">
+                    <p class="status-text">Joueurs</p>
+                    <p id="playerCount" style="font-weight: 600;">0 / 128</p>
+                </div>
+                <div class="info-item">
+                    <p class="status-text">SteamID</p>
+                    <p id="steamID" style="font-size: 0.8rem; color: var(--primary);">STEAM_0:0:00000000</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-control" id="musicToggle">
+        <ion-icon name="volume-medium" id="musicIcon" style="font-size: 24px; color: white;"></ion-icon>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
